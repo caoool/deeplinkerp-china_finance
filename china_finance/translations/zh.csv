@@ -1040,3 +1040,30 @@ New,新建
 凭证 {0} 记账失败：{1},凭证 {0} 记账失败：{1}
 支出管理,支出管理
 客户预收款需核对客户及预收科目配置，请创建收款单（Payment Entry）后关联已有凭证；不按摘要自动生成记账凭证,客户预收款需核对客户及预收科目配置，请创建收款单（Payment Entry）后关联已有凭证；不按摘要自动生成记账凭证
+Invalid print parameters,打印参数无效
+Please select a company and date range before printing,打印前请选择公司及日期范围
+From Date must be before To Date,开始日期不能晚于结束日期
+No vouchers to print,没有可打印的凭证
+Voucher results have changed. Refresh the report before printing.,凭证查询结果已变化，请刷新报表后再打印。
+Negative {0},负{0}
+Amount is too large to print in words,金额超出大写金额支持范围
+Save or cancel voucher changes before printing,请先保存或取消凭证修改，再打印
+Preparing vouchers for printing,正在准备凭证打印内容
+Voucher header or totals exceed the printable area,凭证表头或合计内容超出可打印区域
+记账凭证,记账凭证
+Accounting entity,核算单位
+Voucher No.,编号
+Attachment count,附件数
+Authorized by,核准
+Posted by,过账
+Cashier,出纳
+Prepared by,制单
+Reviewed by,审核
+Received by,签收
+Continued on next page,续下页
+摘要,摘要
+合计,合计
+未记账,未记账
+待记账,待记账
+已冲销,已冲销
+"Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report.",凭证 {0} 的可打印总账分录不完整，请检查读取权限或补齐正式凭证记录，再刷新报表。

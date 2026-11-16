@@ -2923,3 +2923,26 @@ New,New
 凭证 {0} 记账失败：{1},Failed to post voucher {0}: {1}
 支出管理,Expense Management
 客户预收款需核对客户及预收科目配置，请创建收款单（Payment Entry）后关联已有凭证；不按摘要自动生成记账凭证,"For customer advances, verify the customer and advance account settings, create a Payment Entry, and link the existing voucher. A Journal Entry will not be generated automatically from the summary."
+Invalid print parameters,Invalid print parameters
+Please select a company and date range before printing,Please select a company and date range before printing
+From Date must be before To Date,From Date must be before To Date
+No vouchers to print,No vouchers to print
+Voucher results have changed. Refresh the report before printing.,Voucher results have changed. Refresh the report before printing.
+Negative {0},Negative {0}
+Amount is too large to print in words,Amount is too large to print in words
+Save or cancel voucher changes before printing,Save or cancel voucher changes before printing
+Preparing vouchers for printing,Preparing vouchers for printing
+Voucher header or totals exceed the printable area,Voucher header or totals exceed the printable area
+Accounting entity,Accounting entity
+Voucher No.,Voucher No.
+Attachment count,Attachment count
+Authorized by,Authorized by
+Posted by,Posted by
+Cashier,Cashier
+Prepared by,Prepared by
+Reviewed by,Reviewed by
+Received by,Received by
+Continued on next page,Continued on next page
+Date,Date
+Page {0} of {1},Page {0} of {1}
+"Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report.","Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report."

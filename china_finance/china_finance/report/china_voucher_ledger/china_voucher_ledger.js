@@ -56,6 +56,22 @@ frappe.query_reports["China Voucher Ledger"] = {
 		{ fieldname: "search_text", label: __("关键词"), fieldtype: "Data" },
 	],
 	tree: false,
+	async get_pdf_format(report) {
+		await prepare_voucher_print(report);
+		await frappe.require("/assets/china_finance/js/voucher_ledger_print.js");
+		const keys = [...new Set(report.get_data_for_print()
+			.filter((row) => !row.is_total_row && row.voucher_snapshot)
+			.map((row) => row.voucher_snapshot))];
+		const response = await frappe.call({
+			method: "china_finance.services.voucher_print.get_voucher_print_data",
+			args: { filters: report.get_filter_values(), voucher_keys: keys },
+			freeze: true,
+			freeze_message: __("Preparing vouchers for printing"),
+		});
+		report._china_voucher_print_html = await china_finance.voucher_ledger_print.render(response.message);
+		// Interpolate once: user summaries must never be compiled as JS templates.
+		return "{{ report._china_voucher_print_html }}";
+	},
 	get_datatable_options(datatable_options) {
 		// Keep one fixed width for each column so every row stays aligned.
 		datatable_options.layout = "fixed";
@@ -177,6 +193,7 @@ frappe.query_reports["China Voucher Ledger"] = {
 		return formatted;
 	},
 	onload(report) {
+		bind_voucher_print_settings(report);
 		frappe.require("/assets/china_finance/js/voucher_numbering.js", () =>
 			china_finance.voucher_numbering.bind_report(report)
 		);
@@ -201,6 +218,53 @@ frappe.query_reports["China Voucher Ledger"] = {
 		return set_initial_voucher_filters(report);
 	},
 };
+
+function bind_voucher_print_settings(report) {
+	if (report._china_voucher_print_bound) return;
+	report._china_voucher_print_bound = true;
+	for (const method of ["print_report", "pdf_report"]) {
+		const original = report[method].bind(report);
+		report[method] = async (settings) => {
+			// QueryReport is reused when navigating between reports.
+			if (report.report_name !== "China Voucher Ledger") return original(settings);
+			await prepare_voucher_print(report);
+			// This report's default is a self-contained A5 voucher. Explicitly
+			// selected report formats/columns retain the native print settings.
+			if (!settings.print_format && !settings.report && !settings.columns?.length) {
+				settings = { ...settings, orientation: "Landscape", with_letter_head: 0,
+					letter_head: null, letter_head_name: null, repeat_header_footer: 0 };
+				if (method === "print_report") {
+					const template = await report.get_custom_format(settings);
+					report.make_access_log("Print", "PDF");
+					// The browser uses the window title in its optional print header.
+					// Keep this voucher window untitled without renaming the report.
+					return frappe.render_grid({
+						template, title: "", print_settings: settings, landscape: true,
+						columns: [], report, can_use_smaller_font: 0,
+					});
+				}
+			}
+			return original(settings);
+		};
+	}
+}
+
+async function prepare_voucher_print(report) {
+	if (get_inline_edit_state(report)?.pending) {
+		frappe.throw(__("Save or cancel voucher changes before printing"));
+	}
+	const manager = report.datatable?.cellmanager;
+	if (manager?.$editingCell) {
+		// Commit the active input to the local change set, never to the server.
+		// Clicking the print menu does not end DataTable editing automatically.
+		await manager.submitEditing();
+		manager.deactivateEditing(false);
+	}
+	const state = get_inline_edit_state(report);
+	if (state?.pending || state?.changes?.size) {
+		frappe.throw(__("Save or cancel voucher changes before printing"));
+	}
+}
 
 async function set_initial_voucher_filters(report) {
 	const values = {};

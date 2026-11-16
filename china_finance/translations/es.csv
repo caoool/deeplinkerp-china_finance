@@ -3654,3 +3654,24 @@ Adjustment,Ajuste
 凭证 {0} 记账失败：{1},Error al contabilizar el comprobante {0}: {1}
 支出管理,Gestión de gastos
 客户预收款需核对客户及预收科目配置，请创建收款单（Payment Entry）后关联已有凭证；不按摘要自动生成记账凭证,"Para anticipos de clientes, verifique el cliente y la configuración de la cuenta de anticipos, cree una entrada de pago (Payment Entry) y vincule el comprobante existente. No se generará automáticamente un asiento a partir del resumen."
+Invalid print parameters,Parámetros de impresión no válidos
+Please select a company and date range before printing,Seleccione una empresa y un intervalo de fechas antes de imprimir
+From Date must be before To Date,La fecha inicial no puede ser posterior a la fecha final
+No vouchers to print,No hay comprobantes para imprimir
+Voucher results have changed. Refresh the report before printing.,Los resultados de los comprobantes han cambiado. Actualice el informe antes de imprimir.
+Negative {0},Menos {0}
+Amount is too large to print in words,El importe excede el rango admitido para expresarlo en letras
+Save or cancel voucher changes before printing,Guarde o cancele los cambios del comprobante antes de imprimir
+Preparing vouchers for printing,Preparando los comprobantes para imprimir
+Voucher header or totals exceed the printable area,El encabezado o los totales del comprobante exceden el área imprimible
+Accounting entity,Entidad contable
+Voucher No.,N.º de comprobante
+Attachment count,Número de anexos
+Authorized by,Autorizado por
+Posted by,Contabilizado por
+Cashier,Cajero
+Prepared by,Elaborado por
+Reviewed by,Revisado por
+Received by,Recibido por
+Continued on next page,Continúa en la página siguiente
+"Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report.",El comprobante {0} tiene asientos incompletos para imprimir. Revise los permisos de lectura o complete su registro contable y actualice el informe.
