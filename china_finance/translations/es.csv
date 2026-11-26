@@ -3675,3 +3675,60 @@ Reviewed by,Revisado por
 Received by,Recibido por
 Continued on next page,Continúa en la página siguiente
 "Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report.",El comprobante {0} tiene asientos incompletos para imprimir. Revise los permisos de lectura o complete su registro contable y actualice el informe.
+China General Ledger,Libro mayor
+China Subsidiary Ledger,Libro auxiliar
+Year opening balance,Saldo inicial del ejercicio
+Opening balance,Saldo inicial
+Opening balance adjustment (excluded from turnover),Ajuste del saldo inicial (excluido de los movimientos)
+Monthly total,Total del mes
+Year-to-date total,Acumulado del ejercicio
+Year-to-date total (history may be incomplete),Acumulado del ejercicio (el historial puede estar incompleto)
+Too many accounting book records. Narrow the period or account selection.,Demasiados registros. Reduzca el período o las cuentas seleccionadas.
+Invalid accounting book filters,Filtros del libro no válidos
+Please select a company and date range,Seleccione una empresa y un intervalo de fechas
+Not permitted for this company,No tiene permiso para consultar esta empresa
+Accounting books require complete months. Select the first and last day of the period.,Los libros requieren meses completos. Seleccione el primer y el último día del período.
+Select at most 24 months for an accounting book query.,Seleccione como máximo 24 meses por consulta.
+Select at most {0} accounts.,Seleccione como máximo {0} cuentas.
+The selected {0} is not available for this query.,El valor de {0} seleccionado no está disponible para esta consulta.
+The selected account does not belong to the company or is not accessible.,La cuenta seleccionada no pertenece a la empresa o no tiene acceso a ella.
+Invalid accounting book type,Tipo de libro no válido
+Only valid posted entries are included. Balances follow your permissions and selected filters; closing entries are included.,"Solo incluye asientos contabilizados válidos, incluidos los de cierre. Los saldos se limitan a sus permisos y filtros."
+Select one or more accounts to view the subsidiary ledger.,Seleccione una o varias cuentas para ver el libro auxiliar.
+Accounting books require fiscal years aligned to complete months.,Los libros requieren ejercicios fiscales alineados con meses completos.
+Company activation is {0}. Earlier history may be incomplete; year-to-date totals include only entries recorded in this system.,La empresa se activó el {0}. El historial anterior puede estar incompleto; el acumulado incluye solo asientos registrados en este sistema.
+Account Code,Código de cuenta
+Account Name,Nombre de cuenta
+Business Date,Fecha de operación
+Counterpart Accounts,Cuentas de contrapartida
+Direction,Naturaleza del saldo
+Flat,Saldada
+Currency: {0},Moneda: {0}
+Select one leaf account to use previous or next account.,Seleccione una cuenta de detalle para pasar a la cuenta anterior o siguiente.
+Account Level,Nivel de cuenta
+All Levels,Todos los niveles
+Show child account sections,Mostrar cuentas subordinadas
+Show zero balances,Mostrar cuentas con saldo cero
+Official voucher number pending,Número oficial pendiente; se muestra el documento de origen
+Please allow pop-ups to print the accounting book.,Permita las ventanas emergentes para imprimir el libro.
+No more accounts,No hay más cuentas en esta dirección
+Advanced Filters,Filtros avanzados
+Export Ledger Excel,Exportar libro a Excel
+Print Ledger,Imprimir libro
+Previous Account,Cuenta anterior
+Next Account,Cuenta siguiente
+Summary,Concepto
+Period,Período
+Selected scope: {0},Ámbito seleccionado: {0}
+Default finance book,Libro financiero predeterminado
+Includes entries without a finance book,Incluye asientos sin libro financiero
+Ledger Voucher No.,Número de comprobante
+借,Debe
+贷,Haber
+平,Saldado
+Invalid Party Type,Tipo de entidad no válido
+Please select Party Type,Seleccione el tipo de entidad
+From Date,Fecha inicial
+To Date,Fecha final
+总分类账,Libro mayor
+明细账,Libro auxiliar

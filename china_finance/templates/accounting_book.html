@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ frappe.lang | e }}">
+<head><meta charset="utf-8"><title>{{ title | e }}</title>
+<style>
+@page { size: A4 landscape; margin: 12mm; }
+body { font-family: "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif; color: #111; font-size: 10pt; }
+h1 { text-align: center; font-size: 16pt; line-height: 1.2; margin: 4px; }
+h3 { font-size: 11pt; line-height: 1.2; margin: 4px 0; }
+.meta { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0; }
+.notice { font-size: 9pt; margin: 6px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; table-layout: fixed; }
+thead { display: table-header-group; break-inside: avoid; }
+th, td { border: 1px solid #777; padding: 5px; overflow-wrap: anywhere; }
+th { text-align: center; }
+tr { break-inside: avoid; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.date { white-space: nowrap; }
+.negative { color: #b42318; }
+.total { font-weight: bold; background: #edf3fa; }
+.book-heading { border: 0; padding: 0 0 4px; text-align: left; font-weight: normal; }
+section + section { break-before: page; }
+</style></head><body>
+{% for section in sections %}
+<section><table><colgroup>{% for key, label, width in columns %}<col style="width:{{ 100 * width / total_width }}%">{% endfor %}</colgroup><thead>
+<tr><th colspan="{{ columns | length }}" class="book-heading"><h1>{{ title | e }}</h1>
+<div class="meta"><span>{{ book.filters.company | e }}</span><span>{{ format_date(book.filters.from_date) | e }} — {{ format_date(book.filters.to_date) | e }}</span><span>{{ _("Currency") | e }}: {{ book.currency | e }}</span></div>
+<h3>{{ _("Account") | e }}: {{ section.number | e }} - {{ section.label | e }}</h3>
+</th></tr><tr>
+{% for key, label, width in columns[:-2] %}<th rowspan="2">{{ label | e }}</th>{% endfor %}
+<th colspan="2">{{ _("Balance") | e }}</th></tr>
+<tr><th>{{ _("Direction") | e }}</th><th>{{ _("Amount") | e }}</th></tr></thead><tbody>
+{# Chromium does not repeat tall headers. Keep variable-length notices outside thead. #}
+{% if book.warnings %}<tr><td colspan="{{ columns | length }}">{% for warning in book.warnings %}<div class="notice">{{ warning | e }}</div>{% endfor %}</td></tr>{% endif %}
+{% for row in section.rows %}<tr class="{{ 'total' if row.row_kind != 'transaction' else '' }}">
+{% for key, label, width in columns %}
+{% set value = row.get(key) %}
+{% if key in ("debit", "credit", "balance") %}<td class="num {{ 'negative' if value and value < 0 else '' }}">{{ format_amount(value) | e }}</td>
+{% elif key in ("posting_date", "business_date") %}<td class="date">{{ format_date(value) | e if value else '' }}</td>
+{% else %}<td>{{ (value or '') | e }}</td>{% endif %}
+{% endfor %}</tr>{% endfor %}
+</tbody></table></section>
+{% endfor %}
+{% if not sections %}<p>{{ _("No records found") | e }}</p>{% endif %}
+</body></html>

@@ -1067,3 +1067,58 @@ Continued on next page,续下页
 待记账,待记账
 已冲销,已冲销
 "Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report.",凭证 {0} 的可打印总账分录不完整，请检查读取权限或补齐正式凭证记录，再刷新报表。
+China General Ledger,总分类账
+China Subsidiary Ledger,明细账
+Year opening balance,年初余额
+Opening balance,期初余额
+Opening balance adjustment (excluded from turnover),期初余额调整（不计发生额）
+Monthly total,本期合计
+Year-to-date total,本年累计
+Year-to-date total (history may be incomplete),本年累计（历史资料可能不完整）
+Too many accounting book records. Narrow the period or account selection.,账簿记录过多，请缩小期间或科目范围。
+Invalid accounting book filters,账簿查询条件无效
+Please select a company and date range,请选择公司及日期范围
+Not permitted for this company,无权查询这家公司
+Accounting books require complete months. Select the first and last day of the period.,账簿按整月查询，请选择期间首月第一天和末月最后一天。
+Select at most 24 months for an accounting book query.,每次账簿查询最多选择 24 个月。
+Select at most {0} accounts.,最多选择 {0} 个科目。
+The selected {0} is not available for this query.,所选{0}不适用于本次查询。
+The selected account does not belong to the company or is not accessible.,所选科目不属于当前公司，或您无权访问。
+Invalid accounting book type,账簿类型无效
+Only valid posted entries are included. Balances follow your permissions and selected filters; closing entries are included.,仅包含有效已记账分录；余额按当前权限和筛选条件计算，包含损益结转。
+Select one or more accounts to view the subsidiary ledger.,请选择一个或多个科目查看明细账。
+Accounting books require fiscal years aligned to complete months.,账簿要求会计年度以完整月份划分。
+Company activation is {0}. Earlier history may be incomplete; year-to-date totals include only entries recorded in this system.,公司启用日期为 {0}，此前历史资料可能不完整；本年累计仅含系统已有分录。
+Account Code,科目编码
+Account Name,科目名称
+Business Date,业务日期
+Counterpart Accounts,对方科目
+Direction,方向
+Flat,平
+Currency: {0},币种：{0}
+Select one leaf account to use previous or next account.,请先选择一个末级科目，再使用上一科目或下一科目。
+Account Level,科目级次
+All Levels,全部级次
+Show child account sections,展开下级科目
+Show zero balances,显示零余额科目
+Official voucher number pending,凭证字号待补齐，当前显示来源单号
+Please allow pop-ups to print the accounting book.,请允许弹出窗口后再打印账簿。
+No more accounts,已到最后或最前的科目
+Advanced Filters,高级筛选
+Export Ledger Excel,导出账簿 Excel
+Print Ledger,打印账簿
+Previous Account,上一科目
+Next Account,下一科目
+Summary,摘要
+Period,期间
+Selected scope: {0},查询范围：{0}
+Default finance book,默认财务账簿
+Includes entries without a finance book,含未指定账簿的分录
+Ledger Voucher No.,凭证字号
+借,借
+贷,贷
+平,平
+Invalid Party Type,无效的往来类型
+Please select Party Type,请选择往来类型
+总分类账,总分类账
+明细账,明细账

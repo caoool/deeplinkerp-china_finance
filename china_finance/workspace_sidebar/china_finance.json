@@ -149,6 +149,30 @@
    "type": "Link"
   },
   {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "\u603b\u5206\u7c7b\u8d26",
+   "link_to": "China General Ledger",
+   "link_type": "Report",
+   "route_options": "{\"sidebar\": \"China Finance\"}",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "\u660e\u7ec6\u8d26",
+   "link_to": "China Subsidiary Ledger",
+   "link_type": "Report",
+   "route_options": "{\"sidebar\": \"China Finance\"}",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
    "child": 0,
    "collapsible": 1,
    "icon": "landmark",

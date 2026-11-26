@@ -110,6 +110,7 @@ app_include_js = [
 	"/assets/china_finance/js/account_display.js",
 	"/assets/china_finance/js/company_context.js",
 	"/assets/china_finance/js/datatable_layout.js",
+	"/assets/china_finance/js/accounting_books.js",
 ]
 
 doctype_tree_js = {

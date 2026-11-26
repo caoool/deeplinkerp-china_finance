@@ -84,7 +84,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "\u62a5\u8868\u4e0e\u67e5\u8be2",
-   "link_count": 1,
+   "link_count": 3,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -95,6 +95,26 @@
    "label": "\u4e2d\u56fd\u8d22\u52a1\u62a5\u8868",
    "link_count": 0,
    "link_to": "China Financial Statements",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "\u603b\u5206\u7c7b\u8d26",
+   "link_count": 0,
+   "link_to": "China General Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "\u660e\u7ec6\u8d26",
+   "link_count": 0,
+   "link_to": "China Subsidiary Ledger",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"

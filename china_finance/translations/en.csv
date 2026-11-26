@@ -2946,3 +2946,62 @@ Continued on next page,Continued on next page
 Date,Date
 Page {0} of {1},Page {0} of {1}
 "Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report.","Voucher {0} has incomplete ledger entries for printing. Check read permissions or complete its accounting snapshot, then refresh the report."
+China General Ledger,China General Ledger
+China Subsidiary Ledger,China Subsidiary Ledger
+Year opening balance,Year opening balance
+Opening balance,Opening balance
+Opening balance adjustment (excluded from turnover),Opening balance adjustment (excluded from turnover)
+Monthly total,Monthly total
+Year-to-date total,Year-to-date total
+Year-to-date total (history may be incomplete),Year-to-date total (history may be incomplete)
+Too many accounting book records. Narrow the period or account selection.,Too many accounting book records. Narrow the period or account selection.
+Invalid accounting book filters,Invalid accounting book filters
+Please select a company and date range,Please select a company and date range
+Not permitted for this company,Not permitted for this company
+Accounting books require complete months. Select the first and last day of the period.,Accounting books require complete months. Select the first and last day of the period.
+Select at most 24 months for an accounting book query.,Select at most 24 months for an accounting book query.
+Select at most {0} accounts.,Select at most {0} accounts.
+The selected {0} is not available for this query.,The selected {0} is not available for this query.
+The selected account does not belong to the company or is not accessible.,The selected account does not belong to the company or is not accessible.
+Invalid accounting book type,Invalid accounting book type
+Only valid posted entries are included. Balances follow your permissions and selected filters; closing entries are included.,Only valid posted entries are included. Balances follow your permissions and selected filters; closing entries are included.
+Select one or more accounts to view the subsidiary ledger.,Select one or more accounts to view the subsidiary ledger.
+Accounting books require fiscal years aligned to complete months.,Accounting books require fiscal years aligned to complete months.
+Company activation is {0}. Earlier history may be incomplete; year-to-date totals include only entries recorded in this system.,Company activation is {0}. Earlier history may be incomplete; year-to-date totals include only entries recorded in this system.
+Account Code,Account Code
+Account Name,Account Name
+Business Date,Business Date
+Counterpart Accounts,Counterpart Accounts
+Direction,Direction
+Flat,Flat
+Currency: {0},Currency: {0}
+Select one leaf account to use previous or next account.,Select one leaf account to use previous or next account.
+Account Level,Account Level
+All Levels,All Levels
+Show child account sections,Show child account sections
+Show zero balances,Show zero balances
+Official voucher number pending,Official voucher number pending
+Please allow pop-ups to print the accounting book.,Please allow pop-ups to print the accounting book.
+No more accounts,No more accounts
+Advanced Filters,Advanced Filters
+Export Ledger Excel,Export Ledger Excel
+Print Ledger,Print Ledger
+Previous Account,Previous Account
+Next Account,Next Account
+Summary,Summary
+Period,Period
+Debit,Debit
+Credit,Credit
+Balance,Balance
+Amount,Amount
+Selected scope: {0},Selected scope: {0}
+Default finance book,Default finance book
+Includes entries without a finance book,Includes entries without a finance book
+Ledger Voucher No.,Voucher No.
+借,Debit
+贷,Credit
+平,Flat
+Invalid Party Type,Invalid Party Type
+Please select Party Type,Please select Party Type
+总分类账,General Ledger
+明细账,Subsidiary Ledger

@@ -27,6 +27,8 @@ VOUCHER_NAVIGATION = (
 
 REPORT_NAVIGATION = (
 	("China Financial Statements", "中国财务报表", "Report"),
+	("China General Ledger", "总分类账", "Report"),
+	("China Subsidiary Ledger", "明细账", "Report"),
 )
 
 BANK_NAVIGATION = (
