@@ -305,6 +305,25 @@ test("report switch clears dependent filters once and preserves dates", async ()
  assert.equal(f.filters[2].value, "2026-01-01"); assert.equal(f.refreshes(), 1);
 });
 
+test("report switch clears native multi-select accounts with an empty array", async () => {
+ const h = harness(); await h.select("公司甲");
+ const f = report_fixture(h);
+ const account = f.filters[1];
+ account.df.fieldtype = "MultiSelectList";
+ account.value = ["甲科目"];
+ account.set_value = async function(value) {
+  // Native MultiSelectList ignores a scalar empty string.
+  if (Array.isArray(value)) this.value = value;
+  await this.df.onchange?.call(this);
+ };
+ await h.visit(["query-report", "China Voucher Ledger"]);
+ await h.company.change_company("公司乙");
+ assert.equal(f.filters[0].value, "公司乙");
+ assert.equal(account.value.length, 0);
+ assert.equal(f.filters[2].value, "2026-01-01");
+ assert.equal(f.refreshes(), 1);
+});
+
 test("manual report changes sync context; dirty edits or permission failures restore without refreshing", async () => {
  const h = harness(); await h.select("公司甲"); const f = report_fixture(h);
  await h.visit(["query-report", "China Voucher Ledger"]);

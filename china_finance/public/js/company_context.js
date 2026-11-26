@@ -97,7 +97,9 @@ frappe.provide("china_finance.company_context");
 		finally { filter.df.change = change; filter.df.onchange = onchange; }
 	}
 	async function clear_report_filters(report) {
-		for (const filter of report.filters || []) if (dependent(filter.df, filter.df.fieldname)) await silent_value(filter, "");
+		for (const filter of report.filters || []) if (dependent(filter.df, filter.df.fieldname)) {
+			await silent_value(filter, filter.df.fieldtype === "MultiSelectList" ? [] : "");
+		}
 	}
 	function public_page() {
 		const route = frappe.get_route() || [];
