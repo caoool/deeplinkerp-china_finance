@@ -919,7 +919,7 @@ def recreate_cash_flow_assignment_from_source(source_doctype, source_name):
 	return recreate_cash_flow_assignment(assignment_name)
 
 
-def create_voucher_from_source(doc, source_event="Posting", force=False):
+def create_voucher_from_source(doc, source_event="Posting", force=False, *, snapshot_name=None):
 	company = get_company(doc)
 	settings = get_company_settings(company)
 	if not settings:
@@ -982,7 +982,7 @@ def create_voucher_from_source(doc, source_event="Posting", force=False):
 	# audit snapshot is created precisely because the source was cancelled.
 	if source_event == "Cancellation":
 		voucher.flags.ignore_links = True
-	voucher.insert()
+	voucher.insert(set_name=snapshot_name)
 	voucher.submit()
 	if source_event == "Posting":
 		_sync_source_voucher_number(doc.doctype, doc.name, voucher.statutory_number)
@@ -1013,12 +1013,17 @@ def replace_reposted_subcontracting_snapshot(doc):
 	if not entries or _voucher_entries_by_accounting_key(entries) == _voucher_entries_by_accounting_key(snapshot.entries):
 		return
 
+	from frappe.model.naming import make_autoname
+
+	# Reserve a new number before deleting the old record. Frappe rolls back
+	# the naming-series counter when deleting the final record in that series.
+	snapshot_name = make_autoname(snapshot.naming_series, doc=snapshot)
 	# The source's old GL rows have already been replaced by ERPNext.
 	snapshot.flags.ignore_permissions = True
 	snapshot.flags.ignore_links = True
 	snapshot.cancel()
 	frappe.delete_doc(snapshot.doctype, snapshot.name, ignore_permissions=True)
-	if not create_voucher_from_source(doc, force=True):
+	if create_voucher_from_source(doc, force=True, snapshot_name=snapshot_name) != snapshot_name:
 		frappe.throw(_("委外收货 {0} 重过账后未生成中国会计凭证").format(doc.name))
 
 
