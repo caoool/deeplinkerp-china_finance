@@ -144,6 +144,7 @@ extend_doctype_class = {
 	"Journal Entry": ["china_finance.overrides.source_voucher_lock.CompanyFirstSourceVoucherLock"],
 	"Payment Entry": ["china_finance.overrides.source_voucher_lock.CompanyFirstSourceVoucherLock"],
 	"Period Closing Voucher": ["china_finance.overrides.source_voucher_lock.CompanyFirstSourceVoucherLock"],
+	"Subcontracting Receipt": ["china_finance.overrides.subcontracting_receipt.DirectSubcontractingMaterialTransfer"],
 }
 
 # Svg Icons
@@ -324,6 +325,7 @@ doc_events["Purchase Receipt"] = {
 	],
 }
 doc_events["Subcontracting Receipt"] = {
+	"before_submit": "china_finance.overrides.subcontracting_receipt.set_transfer_policy",
 	"before_cancel": "china_finance.services.voucher.prepare_source_cancellation",
 }
 doc_events["Sales Invoice"] = {

@@ -177,6 +177,7 @@ def after_install():
 	from china_finance.setup.china_coa_profile import sync_enabled_company_profiles
 	sync_enabled_company_profiles()
 	sync_sales_settlement_custom_fields()
+	sync_subcontracting_receipt_gl_policy()
 	sync_china_financial_statement_report_filters()
 	sync_china_financial_statement_print_format()
 	sync_china_accounting_voucher_print_format()
@@ -205,6 +206,7 @@ def after_migrate():
 	from china_finance.setup.china_coa_profile import sync_enabled_company_profiles
 	sync_enabled_company_profiles()
 	sync_sales_settlement_custom_fields()
+	sync_subcontracting_receipt_gl_policy()
 	sync_china_financial_statement_report_filters()
 	sync_china_financial_statement_print_format()
 	sync_china_accounting_voucher_print_format()
@@ -456,6 +458,23 @@ def sync_china_accounting_voucher_print_format():
 			doc.flags.ignore_permissions = True
 			doc.insert()
 	frappe.clear_cache(doctype="Print Format")
+
+
+def sync_subcontracting_receipt_gl_policy():
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+	from china_finance.overrides.subcontracting_receipt import POLICY_FIELD
+
+	create_custom_fields({"Subcontracting Receipt": [{
+		"fieldname": POLICY_FIELD,
+		"label": "委外耗料直接结转",
+		"fieldtype": "Check",
+		"insert_after": "is_return",
+		"hidden": 1,
+		"read_only": 1,
+		"no_copy": 1,
+		"default": "0",
+	}]})
 
 
 def sync_sales_settlement_custom_fields():
