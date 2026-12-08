@@ -66,7 +66,10 @@ class TestSubcontractingDirectGL(TestCase):
 				entry("Valuation Adjustment", "Manufacturing Expense", credit=loss),
 				entry("Manufacturing Expense", "Valuation Adjustment", debit=loss),
 			])
-		with patch.object(posting, "frappe", SimpleNamespace(db=SimpleNamespace(get_value=Mock(return_value=stock)))):
+		with (
+			patch.object(posting, "frappe", SimpleNamespace(db=SimpleNamespace(get_value=Mock(return_value=stock)))),
+			patch("frappe.get_system_settings", return_value="Banker's Rounding (legacy)"),
+		):
 			receipt._make_supplied_items_gl_entries(entries, item, materials, {}, "Stock posting")
 		self.assertIs(entries[0], previous)
 		return entries[1:]
