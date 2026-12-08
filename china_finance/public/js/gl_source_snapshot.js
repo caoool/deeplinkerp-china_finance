@@ -127,6 +127,7 @@ function recreate_assignment(frm) {
 	"Sales Invoice",
 	"Purchase Invoice",
 	"Stock Entry",
+	"Subcontracting Receipt",
 	"Delivery Note",
 	"Purchase Receipt",
 	"Asset",

@@ -77,6 +77,7 @@ doctype_js = {
 	"Purchase Invoice": "public/js/gl_source_snapshot.js",
 	"Purchase Receipt": "public/js/gl_source_snapshot.js",
 	"Stock Entry": "public/js/gl_source_snapshot.js",
+	"Subcontracting Receipt": "public/js/gl_source_snapshot.js",
 	"Asset": "public/js/gl_source_snapshot.js",
 	"Asset Capitalization": "public/js/gl_source_snapshot.js",
 	"Asset Depreciation Entry": "public/js/gl_source_snapshot.js",
@@ -321,6 +322,9 @@ doc_events["Purchase Receipt"] = {
 		"china_finance.services.voucher.on_gl_source_submit",
 		"china_finance.services.auto_invoice.on_purchase_receipt_submit",
 	],
+}
+doc_events["Subcontracting Receipt"] = {
+	"before_cancel": "china_finance.services.voucher.prepare_source_cancellation",
 }
 doc_events["Sales Invoice"] = {
 	"before_submit": [

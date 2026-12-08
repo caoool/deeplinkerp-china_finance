@@ -8,7 +8,7 @@ from frappe import _
 from frappe.utils import cint, flt, getdate, now_datetime
 
 
-GL_SOURCE_DOCTYPES = (
+HISTORICAL_AUTO_BACKFILL_DOCTYPES = (
 	"Journal Entry",
 	"Payment Entry",
 	"Sales Invoice",
@@ -22,6 +22,10 @@ GL_SOURCE_DOCTYPES = (
 	"Payroll Entry",
 	"Period Closing Voucher",
 )
+
+# Include new receipts on submission without silently archiving existing gaps.
+SUBCONTRACTING_RECEIPT = "Subcontracting Receipt"
+GL_SOURCE_DOCTYPES = (*HISTORICAL_AUTO_BACKFILL_DOCTYPES, SUBCONTRACTING_RECEIPT)
 
 FORMAL_VOUCHER_SOURCES = ("Journal Entry", "Payment Entry", "Period Closing Voucher")
 
@@ -352,6 +356,13 @@ def on_gl_source_submit(doc, method=None):
 	create_voucher_from_source(doc, "Posting")
 
 
+def _has_source_gl(doc, *, active_only):
+	filters = {"voucher_type": doc.doctype, "voucher_no": doc.name}
+	if active_only:
+		filters["is_cancelled"] = 0
+	return bool(frappe.db.exists("GL Entry", filters))
+
+
 @contextmanager
 def _mute_audit_messages():
 	previous = frappe.flags.mute_messages
@@ -377,6 +388,8 @@ def on_gl_source_cancel(doc, method=None):
 	try:
 		settings = get_company_settings(get_company(doc))
 		if not settings or getdate(get_posting_date(doc)) < getdate(settings.activation_date):
+			return
+		if doc.doctype == SUBCONTRACTING_RECEIPT and not _has_source_gl(doc, active_only=False):
 			return
 		issue = _ensure_cancellation_sync_issue(doc)
 	except (frappe.QueryDeadlockError, frappe.QueryTimeoutError):
@@ -801,6 +814,10 @@ def get_source_snapshot_status(source_doctype, source_name):
 	doc = _get_source_document(source_doctype, source_name)
 	settings = get_company_settings(get_company(doc))
 	if not settings:
+		return {"not_applicable": True}
+	if source_doctype == SUBCONTRACTING_RECEIPT and (
+		get_posting_date(doc) < getdate(settings.activation_date) or not _has_source_gl(doc, active_only=True)
+	):
 		return {"not_applicable": True}
 	voucher_name = frappe.db.get_value(
 		"China Accounting Voucher", {"source_key": f"Posting|{source_doctype}|{source_name}"}, "name"
@@ -1506,7 +1523,7 @@ def backfill_enabled_company_vouchers(company, limit=200):
 		ORDER BY MIN(gl.posting_date), gl.voucher_type, gl.voucher_no
 		LIMIT %(limit)s
 		""",
-		{"company": company, "voucher_types": GL_SOURCE_DOCTYPES, "limit": cint(limit)},
+		{"company": company, "voucher_types": HISTORICAL_AUTO_BACKFILL_DOCTYPES, "limit": cint(limit)},
 		as_dict=True,
 	)
 	result = {"processed": 0, "created": 0, "skipped": 0, "errors": []}
