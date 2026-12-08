@@ -999,6 +999,29 @@ def create_voucher_from_source(doc, source_event="Posting", force=False):
 	return voucher.name
 
 
+def replace_reposted_subcontracting_snapshot(doc):
+	"""Replace the business snapshot when a receipt's direct posting has been rebuilt."""
+	if doc.doctype != "Subcontracting Receipt" or doc.docstatus != 1:
+		return
+	snapshot = _get_cancellation_posting(doc)
+	if (
+		not snapshot or snapshot.status != "Posted" or snapshot.reversed_by
+		or snapshot.statutory_number or snapshot.sequence_number
+	):
+		return
+	entries = get_gl_entries(doc.doctype, doc.name)
+	if not entries or _voucher_entries_by_accounting_key(entries) == _voucher_entries_by_accounting_key(snapshot.entries):
+		return
+
+	# The source's old GL rows have already been replaced by ERPNext.
+	snapshot.flags.ignore_permissions = True
+	snapshot.flags.ignore_links = True
+	snapshot.cancel()
+	frappe.delete_doc(snapshot.doctype, snapshot.name, ignore_permissions=True)
+	if not create_voucher_from_source(doc, force=True):
+		frappe.throw(_("委外收货 {0} 重过账后未生成中国会计凭证").format(doc.name))
+
+
 def get_gl_entries(voucher_type, voucher_no, cancelled=False):
 	filters = {"voucher_type": voucher_type, "voucher_no": voucher_no}
 	if frappe.db.has_column("GL Entry", "is_cancelled"):

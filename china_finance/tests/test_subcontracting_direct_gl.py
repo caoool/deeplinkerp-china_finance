@@ -1,4 +1,3 @@
-from datetime import date
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock, patch
@@ -15,9 +14,7 @@ def entry(account, against, debit=0, credit=0):
 class NativeMaterialEntries:
 	doctype = "Subcontracting Receipt"
 	name = "RECEIPT"
-
-	def get(self, key):
-		return self.policy if key == posting.POLICY_FIELD else None
+	company = "Company"
 
 	def get_inventory_account_dict(self, item, account_map):
 		return {"account": "Finished Goods"}
@@ -41,9 +38,9 @@ class Receipt(posting.DirectSubcontractingMaterialTransfer, NativeMaterialEntrie
 
 
 class TestSubcontractingDirectGL(TestCase):
-	def calculate(self, *, stock=85, service=25, amount=None, material_values=(60,), policy=1):
+	def calculate(self, *, stock=85, service=25, amount=None, material_values=(60,), enabled=True):
 		receipt = Receipt()
-		receipt.policy = policy
+		receipt.flags = _dict()
 		item = _dict(
 			name="LINE", warehouse="Finished Warehouse", qty=1, rate=85,
 			amount=stock if amount is None else amount, expense_account="Manufacturing Expense",
@@ -68,6 +65,7 @@ class TestSubcontractingDirectGL(TestCase):
 			])
 		with (
 			patch.object(posting, "frappe", SimpleNamespace(db=SimpleNamespace(get_value=Mock(return_value=stock)))),
+			patch.object(posting, "get_company_settings", return_value=SimpleNamespace() if enabled else None),
 			patch("frappe.get_system_settings", return_value="Banker's Rounding (legacy)"),
 		):
 			receipt._make_supplied_items_gl_entries(entries, item, materials, {}, "Stock posting")
@@ -95,26 +93,9 @@ class TestSubcontractingDirectGL(TestCase):
 			("Valuation Adjustment", 0, 5), ("Manufacturing Expense", 5, 0), ("Supplied Inventory 1", 0, 60),
 		])
 
-	def test_legacy_receipt_retains_native_posting(self):
-		entries = self.calculate(policy=0)
+	def test_company_without_china_finance_keeps_native_posting(self):
+		entries = self.calculate(enabled=False)
 		self.assertEqual([(row.account, row.debit, row.credit) for row in entries], [
 			("Finished Goods", 85, 0), ("Manufacturing Expense", 0, 60), ("Processing Accrual", 0, 25),
 			("Supplied Inventory 1", 0, 60), ("Raw Expense 1", 60, 0),
 		])
-
-	def test_before_submit_saves_policy_and_return_inherits_it(self):
-		doc = Mock(doctype="Subcontracting Receipt", is_return=0, return_against=None,
-			company="Company", posting_date=date(2026, 2, 1))
-		settings = SimpleNamespace(activation_date=date(2026, 1, 1))
-		db = SimpleNamespace(get_value=Mock(return_value=0))
-		with patch.object(posting, "get_company_settings", return_value=settings), patch.object(
-			posting, "frappe", SimpleNamespace(db=db)
-		):
-			posting.set_transfer_policy(doc)
-			doc.set.assert_called_once_with(posting.POLICY_FIELD, 1)
-			doc.set.reset_mock()
-			doc.is_return = 1
-			doc.return_against = "LEGACY-RECEIPT"
-			posting.set_transfer_policy(doc)
-			doc.set.assert_called_once_with(posting.POLICY_FIELD, 0)
-			db.get_value.assert_called_once_with(doc.doctype, doc.return_against, posting.POLICY_FIELD)

@@ -1,33 +1,27 @@
 import frappe
-from frappe.utils import cint, flt, getdate
+from frappe.utils import flt
 
-from china_finance.services.voucher import get_company_settings
-
-
-POLICY_FIELD = "custom_china_direct_subcontracting_gl"
-
-
-def set_transfer_policy(doc, method=None):
-	"""Freeze the posting policy before the receipt is first posted."""
-	if not doc.meta.has_field(POLICY_FIELD):
-		return
-	if doc.is_return:
-		policy = doc.return_against and frappe.db.get_value(doc.doctype, doc.return_against, POLICY_FIELD)
-	else:
-		settings = get_company_settings(doc.company)
-		policy = bool(settings and getdate(doc.posting_date) >= getdate(settings.activation_date))
-	doc.set(POLICY_FIELD, cint(policy))
+from china_finance.services.voucher import get_company_settings, replace_reposted_subcontracting_snapshot
 
 
 class DirectSubcontractingMaterialTransfer:
 	"""Keep the native inventory and service legs without an expense bridge."""
+
+	def get_gl_entries(self, inventory_account_map=None):
+		self.flags.china_direct_subcontracting_transfer = False
+		return super().get_gl_entries(inventory_account_map)
+
+	def make_gl_entries(self, gl_entries=None, from_repost=False, via_landed_cost_voucher=False):
+		super().make_gl_entries(gl_entries, from_repost, via_landed_cost_voucher)
+		if from_repost and self.flags.china_direct_subcontracting_transfer:
+			replace_reposted_subcontracting_snapshot(self)
 
 	def _make_supplied_items_gl_entries(
 		self, gl_entries, item, supplied_items, inventory_account_map, remarks,
 	):
 		material_start = len(gl_entries)
 		super()._make_supplied_items_gl_entries(gl_entries, item, supplied_items, inventory_account_map, remarks)
-		if not cint(self.get(POLICY_FIELD)) or not supplied_items or not flt(item.rate) or not flt(item.qty):
+		if not supplied_items or not flt(item.rate) or not flt(item.qty) or not get_company_settings(self.company):
 			return
 
 		material_entries = gl_entries[material_start:]
@@ -104,6 +98,7 @@ class DirectSubcontractingMaterialTransfer:
 			entry.account for entry in [*warehouse_entries, *replacement, service] if flt(entry.credit)
 		))
 		gl_entries[start:] = [stock, *replacement, service, *loss_entries, *warehouse_entries]
+		self.flags.china_direct_subcontracting_transfer = True
 
 
 def _is_posting(entry, debit, credit):

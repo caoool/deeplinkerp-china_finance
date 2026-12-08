@@ -325,7 +325,6 @@ doc_events["Purchase Receipt"] = {
 	],
 }
 doc_events["Subcontracting Receipt"] = {
-	"before_submit": "china_finance.overrides.subcontracting_receipt.set_transfer_policy",
 	"before_cancel": "china_finance.services.voucher.prepare_source_cancellation",
 }
 doc_events["Sales Invoice"] = {
